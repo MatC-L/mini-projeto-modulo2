@@ -1,0 +1,68 @@
+DEVinHouse [Clamed] V4
+MINI-PROJETO - módulo 02
+
+COMO REALIZAR OS MINI PROJETO
+
+Agora que você chegou na Semana 7, está na hora de realizar o seu primeiro Mini-Projeto Avaliativo, seguindo as orientações abaixo para sua Defesa em formato de vídeo-pitch.
+
+Para isso, siga as seguintes orientações durante a gravação do vídeo:
+
+Você deverá aparecer obrigatoriamente na gravação;
+Você deverá apresentar o roteiro de exercícios/mini-projeto, explicando do que se trata;
+Você deverá apresentar a resolução dos exercícios/mini-projeto, mostrando a aplicação e trechos de código que julgue necessário;
+Enviar apenas o link de um vídeo. O mesmo deverá ser adicionado em uma pasta no Google Drive em modo leitura para todos (ou postado no YouTube como Não Listado), e o link entregue aqui nesta atividade;
+O vídeo deve conter no MÍNIMO 3 minutos e no MÁXIMO 5 minutos.
+Como sugestão, você pode utilizar o software OBS Studio, Loom Online ou Vidyard Online para realizar a gravação do vídeo, contendo a sua tela do computador e a sua imagem vinda de uma web-cam.
+ 
+Caso não possua web-cam, poderá utilizar o seu celular como câmera. Verifique tutoriais de acordo com a sua configuração.
+
+Os critérios que serão avaliados na correção serão:
+
+Critérios Comportamentais (Peso = 60%):
+C1 = 1,00: Câmera ligada e ambiente silencioso
+C2 = 1,00: Boa iluminação e ambiente organizado
+C3 = 1,00: Tempo limite (mínimo e máximo) de apresentação
+C4 = 3,00: Apresentação clara, concisa e roterizada. 
+
+Dicas:
+Apresente o enunciado e/ou contextualização do problema
+Explique como se organizou para resolver
+Mostre a aplicação funcionando
+Justifique o seu raciocínio no desenvolvimento
+Diga qual foi a maior dificuldade
+
+Critérios Técnicos (Peso = 40%):
+C5 = 2,00: Organização do código/aplicação
+C6 = 2,00: Funcionamento do código/aplicação
+
+Entrega
+O vídeo-pitch de defesa do Mini-projeto deverá ser entregue de maneira individual no AVA na Atividade da Semana 7, até o dia 23/03/2026, às 23h55m, em formato de link compartilhável do Google Drive (lembre-se de compartilhar com o email do professor).
+
+Desafio
+Mini-Projeto ETL: Processamento de Dados IQVIA com SCD
+
+Objetivo: Desenvolver um pipeline de ETL (Extract, Transform, Load) na nuvem, simulando o processamento de dados do setor farmacêutico (Dataset IQVIA), aplicando técnicas de Dimensão de Mudança Lenta (SCD - Slowly Changing Dimension).
+Contexto: Empresas precisam rastrear o histórico de mudanças em seus produtos. Se o preço ou a categoria de um medicamento mudar, não podemos simplesmente apagar o valor antigo; precisamos saber o que valia em cada período para análises históricas.
+Requisitos Técnicos:
+Ingestão: Carregar o arquivo bruto (.csv ou .parquet) em uma camada de "Landing" ou "Bronze" (Cloud Storage).
+Transformação (Silver): Limpar os dados, padronizar tipos (Datas, Valores decimais) e remover duplicados.
+Carga com SCD Tipo 2 (Gold): Popular a tabela final no Data Warehouse (BigQuery) garantindo que:
+Registros novos serão inseridos.
+Registros alterados geram uma nova linha com data_inicio.
+O registro anterior seja "fechado" com uma data_fim ou marcado como inativo.
+
+Colunas Obrigatórias na Tabela Final:
+sk_produto (Chave substituta/Surrogate Key)
+id_produto_original (ID natural que vem do arquivo)
+valor_produto
+data_inicio_validade
+data_fim_validade (ou NULL para o registro atual)
+flag_ativo (TRUE para o dado atual, FALSE para o histórico)
+Entrega Sugerida:
+Diagrama simples da arquitetura (Download .png do Draw.io ou Excalidraw).
+Scripts SQL utilizados ou código Python/Notebook.
+Print do BigQuery mostrando uma alteração de histórico (o "antes" e o "depois" de um registro).
+Critérios de Avaliação:
+O pipeline roda sem erros?
+O histórico (SCD) foi mantido corretamente após uma nova carga de dados?
+Código organizado e minimamente documentado.
